@@ -15,6 +15,7 @@ export default function ProfilePage() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [linkingGoogle, setLinkingGoogle] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -84,22 +85,21 @@ export default function ProfilePage() {
             resolve(result.split(",")[1]);
           };
 
-          reader.onerror = () => reject(
-            new Error("Could not read the selected image.")
-          );
+          reader.onerror = () =>
+            reject(new Error("Could not read the selected image."));
 
           reader.readAsDataURL(selectedFile);
         });
 
-       const uploadResponse = await apiFetch("/upload-image", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    image: base64Image,
-  }),
-});
+        const uploadResponse = await apiFetch("/upload-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            image: base64Image,
+          }),
+        });
 
         const uploadData = await uploadResponse.json();
 
@@ -136,6 +136,29 @@ export default function ProfilePage() {
       setError(err.message || "Something went wrong.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  // Connect Google to the currently logged-in account.
+  const handleGoogleConnect = async () => {
+    try {
+      setLinkingGoogle(true);
+      setError("");
+      setMessage("");
+
+      const result = await authClient.linkSocial({
+        provider: "google",
+        callbackURL: "/profile",
+      });
+
+      if (result?.error) {
+        throw new Error(
+          result.error.message || "Could not connect Google account."
+        );
+      }
+    } catch (err) {
+      setError(err.message || "Google connection failed.");
+      setLinkingGoogle(false);
     }
   };
 
@@ -177,7 +200,9 @@ export default function ProfilePage() {
             PERSONAL ACCOUNT
           </span>
 
-          <h1>Account <span>Settings.</span></h1>
+          <h1>
+            Account <span>Settings.</span>
+          </h1>
 
           <p>Manage your personal information and profile details.</p>
         </div>
@@ -275,11 +300,41 @@ export default function ProfilePage() {
                       onChange={handleImageChange}
                       hidden
                     />
+
                     <span className="account-photo-hint">
                       JPG, PNG or other image formats. Maximum 5 MB.
                     </span>
                   </>
                 )}
+              </div>
+            </div>
+
+            <div className="account-form-divider"></div>
+
+            {/* Connected Accounts */}
+            <div className="account-content-heading">
+              <div>
+                <h2>Connected Accounts</h2>
+                <p>
+                  Connect your Google account to sign in more easily.
+                </p>
+              </div>
+            </div>
+
+            <div className="account-form-field">
+              <label>Google Account</label>
+
+              <div className="account-readonly-field">
+                <span>Google</span>
+
+                <button
+                  type="button"
+                  className="account-upload-button"
+                  onClick={handleGoogleConnect}
+                  disabled={linkingGoogle}
+                >
+                  {linkingGoogle ? "Connecting..." : "Connect Google"}
+                </button>
               </div>
             </div>
 
