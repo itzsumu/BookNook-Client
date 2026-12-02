@@ -8,6 +8,9 @@ import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import Navbar from "../../../components/Navbar";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 const fileToBase64 = (file) => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -53,9 +56,7 @@ export default function EditBookPage() {
       try {
         setLoading(true);
 
-        const response = await fetch(
-          `http://localhost:5000/books/${params.id}`
-        );
+        const response = await fetch(`${API_URL}/books/${params.id}`);
 
         const data = await response.json();
 
@@ -182,7 +183,7 @@ export default function EditBookPage() {
 
       // Fetch updated book details
       const updatedResponse = await fetch(
-        `http://localhost:5000/books/${params.id}`
+        `${API_URL}/books/${params.id}`
       );
 
       if (updatedResponse.ok) {

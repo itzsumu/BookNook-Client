@@ -14,6 +14,9 @@ const coverStyles = [
   "book-cover-three",
 ];
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 export default function BookDetailsPage() {
   const params = useParams();
   const bookId = params.id;
@@ -30,9 +33,7 @@ export default function BookDetailsPage() {
 
   const fetchBook = async () => {
     try {
-      const response = await fetch(
-        `http://localhost:5000/books/${bookId}`
-      );
+      const response = await fetch(`${API_URL}/books/${bookId}`);
 
       if (!response.ok) {
         throw new Error(

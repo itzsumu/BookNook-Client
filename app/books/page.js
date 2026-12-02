@@ -13,6 +13,9 @@ const coverStyles = [
   "book-cover-three",
 ];
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 export default function BooksPage() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
@@ -27,7 +30,7 @@ export default function BooksPage() {
         setLoading(true);
         setError("");
 
-        const response = await fetch("http://localhost:5000/books");
+        const response = await fetch(`${API_URL}/books`);
 
         if (!response.ok) {
           throw new Error("Failed to load books.");
