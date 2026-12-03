@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const categories = ["All", "Fiction", "Science", "History", "Kids", "Others"];
 
@@ -116,11 +117,12 @@ export default function BooksPage() {
         </div>
 
         {/* Books Grid */}
-        {loading ? (
-          <div className="no-books">
-            <h3>Loading your bookshelf...</h3>
-            <p>Please wait while we fetch the books.</p>
-          </div>
+     {loading ? (
+  <div className="no-books">
+    <div className="loading-spinner"></div>
+    <h3>Loading your bookshelf...</h3>
+    <p>Please wait while we fetch the books.</p>
+  </div>
         ) : error ? (
           <div className="no-books">
             <span>✧</span>
@@ -201,19 +203,8 @@ export default function BooksPage() {
         )}
       </section>
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <Link href="/" className="brand footer-brand">
-          <span className="brand-icon">B.</span>
-          <span>BookNook</span>
-        </Link>
-
-        <p>A little corner for every reader.</p>
-
-        <span className="copyright">
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+{/* Footer */}
+<Footer />
     </main>
   );
 }

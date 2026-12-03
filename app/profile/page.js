@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/Navbar";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
+import Footer from "../components/Footer";
 
 export default function ProfilePage() {
   const { data: session, isPending } = authClient.useSession();
@@ -405,18 +406,8 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <a href="/" className="brand footer-brand">
-          <span className="brand-icon">B.</span>
-          <span>BookNook</span>
-        </a>
-
-        <p>A little corner for every reader.</p>
-
-        <span className="copyright">
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+{/* Footer */}
+<Footer />
     </main>
   );
 }

@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import Navbar from "../../../components/Navbar";
+import Footer from "../components/Footer";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -486,18 +487,8 @@ export default function EditBookPage() {
         )}
       </section>
 
-      <footer className="site-footer">
-        <Link href="/" className="brand footer-brand">
-          <span className="brand-icon">B.</span>
-          <span>BookNook</span>
-        </Link>
-
-        <p>A little corner for every reader.</p>
-
-        <span className="copyright">
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+ {/* Footer */}
+<Footer />
     </main>
   );
 }

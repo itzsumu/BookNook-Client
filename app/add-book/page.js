@@ -6,6 +6,7 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 export default function AddBookPage() {
   const [imageFile, setImageFile] = useState(null);
@@ -420,18 +421,8 @@ export default function AddBookPage() {
         </form>
       </section>
 
-      <footer className="site-footer">
-        <Link href="/" className="brand footer-brand">
-          <span className="brand-icon">B.</span>
-          <span>BookNook</span>
-        </Link>
-
-        <p>A little corner for every reader.</p>
-
-        <span className="copyright">
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+{/* Footer */}
+<Footer />
     </main>
   );
 }

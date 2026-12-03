@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -334,19 +335,9 @@ export default function Home() {
         </a>
       </section>
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <a href="/" className="brand footer-brand">
-          <span className="brand-icon">B.</span>
-          <span>BookNook</span>
-        </a>
 
-        <p>A little corner for every reader.</p>
-
-        <span className="copyright">
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+{/* Footer */}
+<Footer />
     </main>
   );
 }

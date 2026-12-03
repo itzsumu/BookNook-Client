@@ -6,6 +6,7 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 export default function MyBorrows() {
   const [borrows, setBorrows] = useState([]);
@@ -15,6 +16,7 @@ export default function MyBorrows() {
   const [returningId, setReturningId] = useState(null);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
+  const [returnTarget, setReturnTarget] = useState(null);
 
   const { data: session, isPending } = authClient.useSession();
 
@@ -73,12 +75,6 @@ export default function MyBorrows() {
   const handleReturn = async (borrowId) => {
     if (!session?.user?.email) return;
 
-    const confirmed = window.confirm(
-      "Are you sure you want to return this book?"
-    );
-
-    if (!confirmed) return;
-
     try {
       setReturningId(borrowId);
       setMessage("");
@@ -95,6 +91,7 @@ export default function MyBorrows() {
 
       setMessage("Book returned successfully!");
       setMessageType("success");
+      setReturnTarget(null);
 
       await fetchBorrows();
     } catch (err) {
@@ -122,6 +119,7 @@ export default function MyBorrows() {
   if (isPending || loading) {
     return (
       <main className="borrows-empty">
+        <div className="loading-spinner"></div>
         <h3>Loading your borrowed books...</h3>
         <p>Please wait while we fetch your reading collection.</p>
       </main>
@@ -361,12 +359,10 @@ export default function MyBorrows() {
                       <button
                         type="button"
                         className="borrow-return-btn"
-                        onClick={() => handleReturn(book._id)}
+                        onClick={() => setReturnTarget(book)}
                         disabled={returningId === book._id}
                       >
-                        {returningId === book._id
-                          ? "Returning..."
-                          : "Return Book"}
+                        Return Book
                         <span>→</span>
                       </button>
                     ) : (
@@ -411,18 +407,58 @@ export default function MyBorrows() {
         )}
       </section>
 
-      {/* Footer */}
-      <footer className="borrows-footer">
-        <Link href="/" className="borrows-logo">
-          Book<span>Nook.</span>
-        </Link>
+      {/* Return Confirmation Modal */}
+      {returnTarget && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#151D18] p-8 shadow-2xl text-center">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#E8F0E9] text-[#285C40]">
+              <span className="text-3xl">↩</span>
+            </div>
 
-        <p>A Little Corner for Every Reader.</p>
+            <h2 className="text-2xl font-bold text-[#163D2B] dark:text-[#A8CDB2]">
+              Return This Book?
+            </h2>
 
-        <span>
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+            <p className="mt-3 text-gray-600 dark:text-gray-300">
+              Are you sure you want to return this book?
+            </p>
+
+            <div className="mt-5 rounded-xl bg-[#E8F0E9] dark:bg-[#23382B] p-4">
+              <p className="font-semibold text-[#163D2B] dark:text-white">
+                {returnTarget.bookTitle}
+              </p>
+              <p className="mt-1 text-sm text-[#52745D] dark:text-gray-300">
+                You can borrow this book again later.
+              </p>
+            </div>
+
+            <div className="mt-7 flex justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setReturnTarget(null)}
+                disabled={returningId === returnTarget._id}
+                className="flex-1 rounded-xl border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800 transition"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleReturn(returnTarget._id)}
+                disabled={returningId === returnTarget._id}
+                className="flex-1 rounded-xl bg-[#285C40] px-5 py-3 font-semibold text-white hover:bg-[#163D2B] disabled:opacity-60 transition"
+              >
+                {returningId === returnTarget._id
+                  ? "Returning..."
+                  : "Confirm Return"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+{/* Footer */}
+<Footer />
     </main>
   );
 }

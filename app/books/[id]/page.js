@@ -7,6 +7,7 @@ import { apiFetch } from "@/lib/api";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
+import Footer from "../components/Footer";
 
 const coverStyles = [
   "book-cover-one",
@@ -355,19 +356,8 @@ export default function BookDetailsPage() {
         </div>
       )}
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <Link href="/" className="brand footer-brand">
-          <span className="brand-icon">B.</span>
-          <span>BookNook</span>
-        </Link>
-
-        <p>A little corner for every reader.</p>
-
-        <span className="copyright">
-          © {new Date().getFullYear()} BookNook. Made for book lovers.
-        </span>
-      </footer>
+{/* Footer */}
+<Footer />
     </main>
   );
 }

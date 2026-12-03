@@ -6,6 +6,7 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -16,6 +17,7 @@ export default function MyBooks() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const { data: session, isPending } = authClient.useSession();
 
@@ -74,12 +76,6 @@ export default function MyBooks() {
 
   // Delete book from MongoDB
   const handleDelete = async (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this book?"
-    );
-
-    if (!confirmed) return;
-
     try {
       setDeletingId(id);
       setError("");
@@ -97,6 +93,8 @@ export default function MyBooks() {
       setBooks((currentBooks) =>
         currentBooks.filter((book) => book._id !== id)
       );
+
+      setDeleteTarget(null);
     } catch (err) {
       setError(err.message || "Could not delete the book.");
     } finally {
@@ -213,6 +211,7 @@ export default function MyBooks() {
         {/* Loading */}
         {loading ? (
           <div className="my-books-empty">
+            <div className="loading-spinner"></div>
             <h3>Loading your collection...</h3>
             <p>Please wait a moment.</p>
           </div>
@@ -289,12 +288,10 @@ export default function MyBooks() {
                     <button
                       type="button"
                       className="my-book-delete"
-                      onClick={() => handleDelete(book._id)}
+                      onClick={() => setDeleteTarget(book)}
                       disabled={deletingId === book._id}
                     >
-                      {deletingId === book._id
-                        ? "Deleting..."
-                        : "Delete"}
+                      Delete
                     </button>
                   </div>
                 </div>
@@ -321,16 +318,58 @@ export default function MyBooks() {
         )}
       </section>
 
-      {/* Footer */}
-      <footer className="my-books-footer">
-        <Link href="/" className="my-books-logo">
-          Book<span>Nook.</span>
-        </Link>
+{/* Delete Confirmation Modal */}
+{deleteTarget && (
+  <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+    <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#151D18] p-8 shadow-2xl text-center">
 
-        <p>A Little Corner for Every Reader.</p>
+      <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#E8F0E9] text-[#285C40]">
+        <span className="text-3xl">!</span>
+      </div>
 
-        <span>© 2026 BookNook. Made for book lovers.</span>
-      </footer>
+      <h2 className="text-2xl font-bold text-[#163D2B] dark:text-[#A8CDB2]">
+        Delete This Book?
+      </h2>
+
+      <p className="mt-3 text-gray-600 dark:text-gray-300">
+        Are you sure you want to remove this book from your collection?
+      </p>
+
+      <div className="mt-5 rounded-xl bg-[#E8F0E9] dark:bg-[#23382B] p-4">
+        <p className="font-semibold text-[#163D2B] dark:text-white">
+          {deleteTarget.title}
+        </p>
+        <p className="mt-1 text-sm text-[#52745D] dark:text-gray-300">
+          This action cannot be undone.
+        </p>
+      </div>
+
+      <div className="mt-7 flex justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => setDeleteTarget(null)}
+          disabled={deletingId === deleteTarget._id}
+          className="flex-1 rounded-xl border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-800 transition"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleDelete(deleteTarget._id)}
+          disabled={deletingId === deleteTarget._id}
+          className="flex-1 rounded-xl bg-[#285C40] px-5 py-3 font-semibold text-white hover:bg-[#163D2B] disabled:opacity-60 transition"
+        >
+          {deletingId === deleteTarget._id
+            ? "Deleting..."
+            : "Delete Book"}
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+{/* Footer */}
+<Footer />
     </main>
   );
 }
