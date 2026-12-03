@@ -2,6 +2,10 @@
 
 BookNook is a modern online library management platform built to make book discovery, borrowing, and library management easier. Users can explore available books, add their own books, manage their listings, and borrow books through an interactive web interface.
 
+## Live Demo
+
+[Visit BookNook – Online Library Management System](https://booknook-client-raz1.onrender.com)
+
 ## Features
 
 - **User Authentication:** Register and log in using email and password or Google authentication.
@@ -13,6 +17,7 @@ BookNook is a modern online library management platform built to make book disco
 - **My Borrows:** View borrowed books and return them.
 - **Featured Books:** Discover selected books on the homepage.
 - **New Arrivals:** Display recently added books.
+- **Dark/Light Mode:** Switch between dark and light themes.
 - **Responsive Design:** User-friendly interface across desktop, tablet, and mobile devices.
 
 ## Technologies Used
