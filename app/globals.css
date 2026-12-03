@@ -4133,112 +4133,201 @@ a {
   transform: none;
 }
 
-/* =====================================
-   MOBILE NAVBAR ALIGNMENT FIX
-===================================== */
 
-@media (max-width: 650px) {
-  .navbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 70px;
-    padding: 15px 16px;
-    gap: 0;
-  }
+/* =========================================
+   DARK MODE - TEXT VISIBILITY FIX
+========================================= */
 
-  .brand {
-    order: 1;
-    flex: 0 0 auto;
-    margin-right: auto;
-    font-size: 20px;
-    white-space: nowrap;
-  }
-
-  .brand-icon {
-    width: 32px;
-    height: 32px;
-    font-size: 18px;
-  }
-
-  .nav-actions {
-    order: 2;
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    margin-left: auto;
-    gap: 0;
-    min-width: 0;
-  }
-
-  .account-menu-wrapper {
-    position: relative;
-    flex: 0 0 auto;
-  }
-
-  .nav-actions .user-greeting {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    font-size: 12px;
-  }
-
-  .nav-avatar,
-  .nav-avatar-placeholder {
-    width: 27px;
-    height: 27px;
-  }
-
-  .account-chevron {
-    font-size: 14px;
-  }
-
-  .menu-toggle {
-    display: block;
-    order: 3;
-    flex: 0 0 auto;
-    margin-left: 9px;
-    padding: 0;
-    font-size: 25px;
-    line-height: 1;
-    position: relative;
-    z-index: 10;
-  }
-
-  .nav-links {
-    order: 4;
-    display: none;
-    flex: 0 0 100%;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    padding: 8px 0;
-  }
-
-  .nav-links.menu-open {
-    display: flex;
-  }
-
-  .nav-links a {
-    width: 100%;
-    padding: 12px 5px;
-    font-size: 13px;
-    white-space: nowrap;
-    border-bottom: 1px solid rgba(37, 75, 58, 0.1);
-  }
-
-  .nav-actions .login-link {
-    display: block;
-    font-size: 12px;
-  }
-
-  .nav-actions .nav-button {
-    display: inline-flex;
-    padding: 9px 11px;
-    font-size: 11px;
-  }
+/* Default text */
+html[data-theme="dark"] body {
+  color: #eee9df;
 }
+
+/* Headings */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: #eee9df;
+}
+
+/* Paragraphs and descriptions */
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] label,
+html[data-theme="dark"] small {
+  color: #c5cec5;
+}
+
+/* Main page sections */
+html[data-theme="dark"] .hero-content,
+html[data-theme="dark"] .section-heading,
+html[data-theme="dark"] .book-info,
+html[data-theme="dark"] .book-details,
+html[data-theme="dark"] .book-card,
+html[data-theme="dark"] .featured-section,
+html[data-theme="dark"] .community-section,
+html[data-theme="dark"] .books-section {
+  color: #eee9df;
+}
+
+/* Hero and section headings */
+html[data-theme="dark"] .hero-content h1,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .featured-section h2,
+html[data-theme="dark"] .community-section h2 {
+  color: #e5d8c4;
+}
+
+/* Book information */
+html[data-theme="dark"] .book-info h3,
+html[data-theme="dark"] .book-details h1,
+html[data-theme="dark"] .book-details h2,
+html[data-theme="dark"] .book-card h3 {
+  color: #eee9df;
+}
+
+html[data-theme="dark"] .book-info p,
+html[data-theme="dark"] .book-details p,
+html[data-theme="dark"] .book-card p {
+  color: #c5cec5;
+}
+
+/* Links - only normal links */
+html[data-theme="dark"] a:not(.nav-button):not(.borrows-explore-btn):not(.account-dropdown-link) {
+  color: #c2d9c7;
+}
+
+html[data-theme="dark"] a:hover {
+  color: #e0a080;
+}
+
+/* My Borrows */
+html[data-theme="dark"] .borrows-hero h1,
+html[data-theme="dark"] .borrows-heading-row h2,
+html[data-theme="dark"] .borrows-empty h3 {
+  color: #e5d8c4;
+}
+
+html[data-theme="dark"] .borrows-hero-content > p,
+html[data-theme="dark"] .borrows-heading-row p {
+  color: #c5cec5;
+}
+
+/* Account page */
+html[data-theme="dark"] .account-page-heading h1,
+html[data-theme="dark"] .account-content-heading h2,
+html[data-theme="dark"] .account-sidebar-user strong,
+html[data-theme="dark"] .account-photo-info strong,
+html[data-theme="dark"] .account-dropdown-details strong {
+  color: #eee9df;
+}
+
+html[data-theme="dark"] .account-page-heading > p,
+html[data-theme="dark"] .account-content-heading p,
+html[data-theme="dark"] .account-sidebar-user span,
+html[data-theme="dark"] .account-photo-info p {
+  color: #bfc9bf;
+}
+
+/* Account sidebar */
+html[data-theme="dark"] .account-sidebar-item {
+  color: #d5ded5;
+}
+
+html[data-theme="dark"] .account-sidebar-item-active {
+  color: #d5ead9;
+}
+
+/* Dropdown */
+html[data-theme="dark"] .account-dropdown-link,
+html[data-theme="dark"] .account-dropdown-logout {
+  color: #eee9df;
+}
+
+/* Form text */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: #eee9df;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #aab5aa;
+}
+
+/* Buttons */
+html[data-theme="dark"] .borrows-explore-btn,
+html[data-theme="dark"] .borrow-return-btn,
+html[data-theme="dark"] .account-save-button,
+html[data-theme="dark"] .nav-button {
+  color: #ffffff;
+}
+
+/* Theme toggle */
+html[data-theme="dark"] .theme-toggle {
+  color: #e6c59f;
+}
+
+/* =========================================
+   DARK MODE - BACKGROUND FIX
+========================================= */
+
+html[data-theme="dark"] body {
+  background-color: #171d19 !important;
+  color: #eee9df;
+}
+
+/* Main page backgrounds */
+html[data-theme="dark"] main,
+html[data-theme="dark"] .page-container,
+html[data-theme="dark"] .account-page,
+html[data-theme="dark"] .books-page,
+html[data-theme="dark"] .books-section,
+html[data-theme="dark"] .featured-section,
+html[data-theme="dark"] .community-section {
+  background-color: #171d19 !important;
+}
+
+/* Cards and book containers */
+html[data-theme="dark"] .book-card,
+html[data-theme="dark"] .book-info,
+html[data-theme="dark"] .account-sidebar,
+html[data-theme="dark"] .account-content,
+html[data-theme="dark"] .account-loading,
+html[data-theme="dark"] .account-message-card,
+html[data-theme="dark"] .borrow-card,
+html[data-theme="dark"] .borrows-stat,
+html[data-theme="dark"] .borrows-search,
+html[data-theme="dark"] .borrows-empty {
+  background-color: #222c25 !important;
+  border-color: rgba(220, 235, 220, 0.12);
+}
+
+/* Secondary surfaces */
+html[data-theme="dark"] .borrows-hero,
+html[data-theme="dark"] .borrow-card-cover {
+  background-color: #29372e !important;
+}
+
+/* Navbar */
+html[data-theme="dark"] .site-header {
+  background-color: #171d19 !important;
+}
+
+/* Forms */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #222c25;
+  border-color: rgba(220, 235, 220, 0.2);
+  color: #eee9df;
+}
+
+
+
+
 
