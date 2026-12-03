@@ -7,7 +7,7 @@ import { apiFetch } from "@/lib/api";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
-import Footer from "../components/Footer";
+import Footer from "../../components/Footer";
 
 const coverStyles = [
   "book-cover-one",
