@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import Navbar from "../../../components/Navbar";
-import Footer from "../components/Footer";
+import Footer from "../../../components/Footer";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";

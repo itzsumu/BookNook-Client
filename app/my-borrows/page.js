@@ -119,9 +119,11 @@ export default function MyBorrows() {
   if (isPending || loading) {
     return (
       <main className="borrows-empty">
+        <Navbar />
         <div className="loading-spinner"></div>
         <h3>Loading your borrowed books...</h3>
         <p>Please wait while we fetch your reading collection.</p>
+        <Footer />
       </main>
     );
   }
@@ -129,12 +131,14 @@ export default function MyBorrows() {
   if (!session?.user) {
     return (
       <main className="borrows-empty">
+        <Navbar />
         <span>✧</span>
         <h3>Please log in first.</h3>
         <p>Log in to see your borrowed books.</p>
         <Link href="/login" className="borrows-explore-btn">
           Log In <span>↗</span>
         </Link>
+        <Footer />
       </main>
     );
   }
@@ -457,8 +461,7 @@ export default function MyBorrows() {
         </div>
       )}
 
-{/* Footer */}
-<Footer />
+      <Footer />
     </main>
   );
 }
